@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1020">
+    <meta name="description" content="Jump in, pick a game, and play. Three free, fast-loading 3D arcade games.">
+    <title>PLAYROOM — Tiny games, big fun</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Playroom home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>playroom<span class="brand-dot">.</span></span>
+        </a>
+        <div class="topbar-note"><span class="online-dot"></span> YOUR NEXT BREAK STARTS HERE</div>
+        <a class="top-link" href="#games">Explore games <span aria-hidden="true">↘</span></a>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="sparkle" aria-hidden="true">✳</span> THE ARCADE, RIGHT HERE</p>
+            <h1 id="hero-title">A little play<br>goes a <span>long way.</span></h1>
+            <p class="hero-description">Pick a portal. Find your flow. Three bite-sized worlds, zero downloads, all fun.</p>
+            <a class="primary-button" href="#games">Find your game <span aria-hidden="true">↓</span></a>
+            <div class="hero-footnote"><span aria-hidden="true">⌁</span> FREE TO PLAY <b>·</b> NO DOWNLOADS <b>·</b> JUST GOOD VIBES</div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit-core"><span>★</span></div>
+            <div class="float-cube cube-one"><i></i></div>
+            <div class="float-cube cube-two"><i></i></div>
+            <div class="float-ball"></div>
+            <span class="art-spark art-spark-one">✦</span>
+            <span class="art-spark art-spark-two">✳</span>
+            <span class="art-label">GOOD<br>THINGS<br>HAPPEN<br>IN HERE</span>
+          </div>
+        </section>
+
+        <section class="games-section" id="games" aria-labelledby="games-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow section-eyebrow">CHOOSE YOUR ADVENTURE</p>
+              <h2 id="games-title">What are we playing?</h2>
+            </div>
+            <span class="game-count"><span>03</span> WORLDS TO EXPLORE</span>
+          </div>
+
+          <div class="game-grid">
+            <article class="game-card card-runner">
+              <div class="card-art runner-art" aria-hidden="true">
+                <span class="art-tag">ENDLESS RUNNER</span>
+                <div class="runner-sun"></div><div class="runner-track"></div>
+                <div class="runner-obstacle obstacle-a"></div><div class="runner-obstacle obstacle-b"></div>
+                <div class="runner-player"><i></i></div>
+                <span class="art-number">01</span>
+              </div>
+              <div class="card-content">
+                <div class="card-title-row"><h3>Neon Sprint</h3><span class="genre">ACTION</span></div>
+                <p>One more lane. One more leap. How far can you fly?</p>
+                <button class="play-button" type="button" data-game="runner">Play now <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+
+            <article class="game-card card-blaster">
+              <div class="card-art blaster-art" aria-hidden="true">
+                <span class="art-tag">SPACE SHOOTER</span>
+                <div class="space-ring ring-a"></div><div class="space-ring ring-b"></div>
+                <div class="space-planet"></div><div class="space-ship"><i></i></div>
+                <span class="art-number">02</span>
+              </div>
+              <div class="card-content">
+                <div class="card-title-row"><h3>Star Pop</h3><span class="genre">ARCADE</span></div>
+                <p>Lock on, light up the stars, and save the galaxy.</p>
+                <button class="play-button" type="button" data-game="blaster">Play now <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+
+            <article class="game-card card-maze">
+              <div class="card-art maze-art" aria-hidden="true">
+                <span class="art-tag">3D MAZE QUEST</span>
+                <div class="maze-board"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+                <div class="maze-glow"></div>
+                <span class="art-number">03</span>
+              </div>
+              <div class="card-content">
+                <div class="card-title-row"><h3>Prism Maze</h3><span class="genre">PUZZLE</span></div>
+                <p>Find the key. Trust your instincts. Beat the maze.</p>
+                <button class="play-button" type="button" data-game="maze">Play now <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer"><span>MADE FOR THE IN-BETWEEN MOMENTS <span class="footer-heart">♥</span></span><a href="#games">BACK TO THE FUN ↑</a></footer>
+    </div>
+
+    <section class="game-screen" id="game-screen" aria-label="Game" hidden>
+      <header class="game-topbar">
+        <button class="back-button" id="back-button" type="button"><span aria-hidden="true">←</span> All games</button>
+        <div class="game-brand"><span class="brand-mark small" aria-hidden="true"><i></i><i></i><i></i><i></i></span> PLAYROOM</div>
+        <button class="restart-button" id="restart-button" type="button"><span aria-hidden="true">↻</span> Restart</button>
+      </header>
+      <div class="game-layout">
+        <div class="game-stage">
+          <canvas id="game-canvas" aria-label="3D game scene"></canvas>
+          <div class="touch-controls" aria-label="Maze touch controls">
+            <button type="button" data-touch-key="ArrowUp" aria-label="Move forward">↑</button>
+            <button type="button" data-touch-key="ArrowLeft" aria-label="Turn left">←</button>
+            <button type="button" data-touch-key="ArrowDown" aria-label="Move backward">↓</button>
+            <button type="button" data-touch-key="ArrowRight" aria-label="Turn right">→</button>
+          </div>
+          <div class="stage-hud" id="stage-hud" aria-live="polite"></div>
+          <div class="game-overlay" id="game-overlay" hidden>
+            <div class="result-card">
+              <span class="result-spark" aria-hidden="true">✳</span>
+              <p class="eyebrow" id="result-eyebrow">NICE RUN</p>
+              <h2 id="result-title">You did it!</h2>
+              <p id="result-copy"></p>
+              <button class="primary-button result-button" id="result-restart" type="button">Play again <span aria-hidden="true">↻</span></button>
+            </div>
+          </div>
+        </div>
+        <aside class="game-info">
+          <p class="eyebrow" id="game-genre">ARCADE GAME</p>
+          <h1 id="game-title">Neon Sprint</h1>
+          <p class="game-summary" id="game-summary"></p>
+          <div class="info-divider"></div>
+          <h2>HOW TO PLAY</h2>
+          <div class="control-list" id="control-list"></div>
+          <div class="info-tip"><span aria-hidden="true">✦</span><p id="game-tip"></p></div>
+          <p class="game-info-foot">NO DOWNLOADS. NO DISTRACTIONS.<br>JUST ONE MORE ROUND.</p>
+        </aside>
+      </div>
+    </section>
+  </body>
+</html>
